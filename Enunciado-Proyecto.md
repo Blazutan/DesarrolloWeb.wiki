@@ -1,15 +1,174 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Proyecto de curso: Sistema de Gestión de Pedidos — PoliRestaurante</h1><p><strong>Docente:</strong> Yamid Ramirez, MsC</p><hr><h2>1. Contexto</h2><p><strong>PoliRestaurante</strong> es un restaurante de comida rápida que atiende tanto en salón como para llevar. Actualmente, los pedidos se toman en papel, lo que genera errores de comunicación entre los meseros y la cocina, pérdida de tickets, demoras en la preparación y dificultad para saber en qué estado se encuentra cada pedido.</p><p>La administración del restaurante ha contratado a su equipo de desarrollo para construir un sistema de gestión de pedidos que digitalice este proceso, permitiendo que <strong>meseros, cocina y administración</strong> trabajen sobre la misma información en tiempo real.</p><p>Este proyecto debe desarrollarse cubriendo las <strong>cinco fases del ciclo de vida del software</strong>:</p><ol><li><p>Análisis</p></li><li><p>Diseño</p></li><li><p>Construcción</p></li><li><p>Pruebas</p></li><li><p>Despliegue</p></li></ol><p>Cada fase tiene entregables obligatorios que se evalúan de forma independiente.</p><hr><h2>2. Objetivo general</h2><p>Diseñar y construir un <strong>sistema web</strong> que permita gestionar el ciclo de vida de un pedido en PoliRestaurante, desde que el mesero lo toma hasta que se entrega al cliente, con visibilidad diferenciada según el rol del usuario.</p><hr><h2>3. Roles del sistema</h2>
-Rol | Descripción | Acciones principales
--- | -- | --
-Mesero | Toma los pedidos en las mesas | Crear pedido, agregar/quitar productos, asignar mesa, marcar como entregado
-Cocina | Prepara los pedidos | Ver cola de pedidos pendientes, cambiar estado a "En preparación" y "Listo"
-Administrador | Gestiona el restaurante | Gestionar menú (productos, precios, categorías), gestionar mesas, gestionar usuarios, ver reportes de ventas y tiempos de preparación
+# Proyecto de curso: Sistema de Gestión de Pedidos — PoliRestaurante
 
-<hr><h2>4. Flujo de estados del pedido</h2><p>El ciclo principal de un pedido es:</p><pre><code class="language-text">PENDIENTE → EN PREPARACIÓN → LISTO → ENTREGADO
+**Docente:** Yamid Ramirez, MsC
+
+---
+
+## 1. Contexto
+
+**PoliRestaurante** es un restaurante de comida rápida que atiende tanto en salón como para llevar. Actualmente, los pedidos se toman en papel, lo que genera errores de comunicación entre los meseros y la cocina, pérdida de tickets, demoras en la preparación y dificultad para saber en qué estado se encuentra cada pedido.
+
+La administración del restaurante ha contratado a su equipo de desarrollo para construir un sistema de gestión de pedidos que digitalice este proceso, permitiendo que **meseros, cocina y administración** trabajen sobre la misma información en tiempo real.
+
+Este proyecto debe desarrollarse cubriendo las **cinco fases del ciclo de vida del software**:
+
+1. Análisis
+2. Diseño
+3. Construcción
+4. Pruebas
+5. Despliegue
+
+Cada fase tiene entregables obligatorios que se evalúan de forma independiente.
+
+---
+
+## 2. Objetivo general
+
+Diseñar y construir un **sistema web** que permita gestionar el ciclo de vida de un pedido en PoliRestaurante, desde que el mesero lo toma hasta que se entrega al cliente, con visibilidad diferenciada según el rol del usuario.
+
+---
+
+## 3. Roles del sistema
+
+| Rol | Descripción | Acciones principales |
+|---|---|---|
+| **Mesero** | Toma los pedidos en las mesas | Crear pedido, agregar/quitar productos, asignar mesa, marcar como entregado |
+| **Cocina** | Prepara los pedidos | Ver cola de pedidos pendientes, cambiar estado a "En preparación" y "Listo" |
+| **Administrador** | Gestiona el restaurante | Gestionar menú (productos, precios, categorías), gestionar mesas, gestionar usuarios, ver reportes de ventas y tiempos de preparación |
+
+---
+
+## 4. Flujo de estados del pedido
+
+El ciclo principal de un pedido es:
+
+```text
+PENDIENTE → EN PREPARACIÓN → LISTO → ENTREGADO
      ↓              ↓
      └──────────────┴──→ CANCELADO
-</code></pre><h3>Estados</h3><ul><li><p><strong>Pendiente:</strong> el mesero acaba de crear el pedido; aún no lo ha visto cocina.</p></li><li><p><strong>En preparación:</strong> cocina tomó el pedido y lo está preparando.</p></li><li><p><strong>Listo:</strong> cocina terminó de preparar el pedido; está esperando a que el mesero lo recoja.</p></li><li><p><strong>Entregado:</strong> el mesero llevó el pedido a la mesa o al cliente.</p></li><li><p><strong>Cancelado:</strong> el pedido se anula. Por ejemplo, si el cliente se retira o existe un error en la toma del pedido.</p></li></ul><blockquote><p><strong>Regla:</strong> Solo es posible cancelar un pedido si este no ha sido entregado.</p></blockquote><p>Cada cambio de estado debe quedar registrado con <strong>marca de tiempo</strong>, para poder calcular posteriormente cuánto demora un pedido en cada etapa.</p><hr><h2>5. Entidades principales sugeridas</h2><h3>Usuario</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">nombre</code></p></li><li><p><code inline="">rol</code></p></li><li><p><code inline="">credenciales</code></p></li></ul><h3>Mesa</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">número</code></p></li><li><p><code inline="">estado</code>: libre / ocupada</p></li></ul><h3>Categoría</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">nombre</code></p></li></ul><p><strong>Ejemplos:</strong> Entradas, Platos fuertes, Bebidas, Postres.</p><h3>Producto</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">nombre</code></p></li><li><p><code inline="">descripción</code></p></li><li><p><code inline="">precio</code></p></li><li><p><code inline="">categoría</code></p></li><li><p><code inline="">disponibilidad</code></p></li></ul><h3>Pedido</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">mesa</code></p></li><li><p><code inline="">mesero</code></p></li><li><p><code inline="">estado</code></p></li><li><p><code inline="">fecha_creación</code></p></li><li><p><code inline="">fecha_última_actualización</code></p></li></ul><h3>DetallePedido</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">pedido</code></p></li><li><p><code inline="">producto</code></p></li><li><p><code inline="">cantidad</code></p></li><li><p><code inline="">notas</code></p></li></ul><p><strong>Ejemplo de nota:</strong> <code inline="">"Sin cebolla"</code>.</p><h3>HistorialEstado</h3><ul><li><p><code inline="">id</code></p></li><li><p><code inline="">pedido</code></p></li><li><p><code inline="">estado</code></p></li><li><p><code inline="">fecha</code></p></li><li><p><code inline="">usuario_que_cambió</code></p></li></ul><hr><h2>6. Entregables por fase</h2><h3>Fase 1 — Análisis</h3><ul><li><p>Documento de requerimientos funcionales y no funcionales.</p></li><li><p>Historias de usuario con criterios de aceptación.</p><ul><li><p><strong>Mínimo: 8 historias de usuario.</strong></p></li><li><p>Deben cubrir los <strong>3 roles</strong> del sistema.</p></li></ul></li><li><p>Diagrama relacional.</p></li><li><p>Diagrama de clases de arquitectura.</p></li><li><p>Diagrama de componentes.</p></li><li><p>Diagrama de despliegue.</p></li><li><p>Los diagramas deben estar formalizados en <strong>notación UML</strong>.</p></li></ul><h3>Fase 2 — Construcción Backend</h3><ul><li><p>Repositorio Git con historial de commits por integrante.</p></li><li><p>Implementación funcional de los <strong>3 módulos en Backend</strong>:</p><ul><li><p>Mesero</p></li><li><p>Cocina</p></li><li><p>Administración</p></li></ul></li></ul><h3>Fase 3 — Construcción Frontend</h3><ul><li><p>Repositorio Git con historial de commits por integrante.</p></li><li><p>Implementación funcional de los <strong>3 módulos en Frontend</strong>:</p><ul><li><p>Mesero</p></li><li><p>Cocina</p></li><li><p>Administración</p></li></ul></li></ul><hr><h2>7. Restricciones de equipo</h2><ul><li><p>Los equipos deben estar conformados por <strong>3 estudiantes</strong>.</p></li><li><p>Todos los integrantes deben tener una participación visible en el repositorio mediante <strong>commits</strong>.</p></li></ul><hr><h2>8. Criterios de evaluación</h2><p>Cada estudiante debe sustentar, en la sesión siguiente a la explicación teórica, su avance en el proyecto o la actividad que se haya indicado.</p><p>Si no se entrega en la clase siguiente, se puede entregar <strong>15 días después de la explicación</strong>, pero con una <strong>penalización del 40 %</strong>.</p><blockquote><p><strong>Importante:</strong> Las excusas se deben presentar en la clase inmediatamente después de ocurrido el incidente.</p></blockquote></body></html><!--EndFragment-->
-</body>
-</html>
+```
+
+### Estados
+
+- **Pendiente:** el mesero acaba de crear el pedido; aún no lo ha visto cocina.
+- **En preparación:** cocina tomó el pedido y lo está preparando.
+- **Listo:** cocina terminó de preparar el pedido; está esperando a que el mesero lo recoja.
+- **Entregado:** el mesero llevó el pedido a la mesa o al cliente.
+- **Cancelado:** el pedido se anula. Por ejemplo, si el cliente se retira o existe un error en la toma del pedido.
+
+> **Regla:** Solo es posible cancelar un pedido si este no ha sido entregado.
+
+Cada cambio de estado debe quedar registrado con **marca de tiempo**, para poder calcular posteriormente cuánto demora un pedido en cada etapa.
+
+---
+
+## 5. Entidades principales sugeridas
+
+### Usuario
+
+- `id`
+- `nombre`
+- `rol`
+- `credenciales`
+
+### Mesa
+
+- `id`
+- `número`
+- `estado`: libre / ocupada
+
+### Categoría
+
+- `id`
+- `nombre`
+
+**Ejemplos:** Entradas, Platos fuertes, Bebidas, Postres.
+
+### Producto
+
+- `id`
+- `nombre`
+- `descripción`
+- `precio`
+- `categoría`
+- `disponibilidad`
+
+### Pedido
+
+- `id`
+- `mesa`
+- `mesero`
+- `estado`
+- `fecha_creación`
+- `fecha_última_actualización`
+
+### DetallePedido
+
+- `id`
+- `pedido`
+- `producto`
+- `cantidad`
+- `notas`
+
+**Ejemplo de nota:**
+
+```text
+"Sin cebolla"
+```
+
+### HistorialEstado
+
+- `id`
+- `pedido`
+- `estado`
+- `fecha`
+- `usuario_que_cambió`
+
+---
+
+## 6. Entregables por fase
+
+### Fase 1 — Análisis
+
+- Documento de requerimientos funcionales y no funcionales.
+- Historias de usuario con criterios de aceptación.
+  - **Mínimo: 8 historias de usuario.**
+  - Deben cubrir los **3 roles** del sistema.
+- Diagrama relacional.
+- Diagrama de clases de arquitectura.
+- Diagrama de componentes.
+- Diagrama de despliegue.
+- Los diagramas deben estar formalizados en **notación UML**.
+
+### Fase 2 — Construcción Backend
+
+- Repositorio Git con historial de commits por integrante.
+- Implementación funcional de los **3 módulos en Backend**:
+  - Mesero
+  - Cocina
+  - Administración
+
+### Fase 3 — Construcción Frontend
+
+- Repositorio Git con historial de commits por integrante.
+- Implementación funcional de los **3 módulos en Frontend**:
+  - Mesero
+  - Cocina
+  - Administración
+
+---
+
+## 7. Restricciones de equipo
+
+- Los equipos deben estar conformados por **3 estudiantes**.
+- Todos los integrantes deben tener una participación visible en el repositorio mediante **commits**.
+
+---
+
+## 8. Criterios de evaluación
+
+Cada estudiante debe sustentar, en la sesión siguiente a la explicación teórica, su avance en el proyecto o la actividad que se haya indicado.
+
+Si no se entrega en la clase siguiente, se puede entregar **15 días después de la explicación**, pero con una **penalización del 40 %**.
+
+> **Importante:** Las excusas se deben presentar en la clase inmediatamente después de ocurrido el incidente.
