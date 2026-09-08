@@ -11,7 +11,6 @@ Documentación del proyecto de desarrollo web, organizada por fase del ciclo de 
 - [[Historias de Usuario]]
 - [[Diagrama Relacional]]
 - [[Diagrama de Clases]]
-- [[Diagrama de Arquitectura]]
 - [[Diagrama de Componentes]]
 - [[Diagrama de Despliegue]]
 
