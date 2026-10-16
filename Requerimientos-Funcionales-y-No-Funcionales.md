@@ -15,7 +15,7 @@
 | Cambio de estado del pedido (JC)| El sistema debe permitir a cocina actualizar el estado del pedido a "en preparación" y "listo". |
 | Gestión de menú (JC)| El sistema debe permitir al administrador crear, editar y eliminar productos, precios y categorías. |
 | Gestión de mesas y usuarios (JV)| El sistema debe permitir al administrador gestionar el estado de las mesas y administrar las cuentas de usuario del sistema. |
-| Reportes de ventas y tiempos | El sistema debe permitir al administrador consultar reportes de ventas y tiempos de preparación por periodo. |
+| Reportes de ventas y tiempos (JC)| El sistema debe permitir al administrador consultar reportes de ventas y tiempos de preparación por periodo. |
 
 ## Requisitos No Funcionales
 
