@@ -1,1 +1,1 @@
-<img width="727" height="745" alt="DiagramaClases" src="https://github.com/user-attachments/assets/0c7df441-294e-43a4-9c35-63ddaa544b4f" />
+<img width="700" height="1400" alt="diagrama_clases_polirestaurante (1) drawio" src="https://github.com/user-attachments/assets/8632c949-16bf-4a24-91d4-ecdf2a4abf1c" />
