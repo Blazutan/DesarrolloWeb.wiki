@@ -34,7 +34,7 @@ Criterios de aceptación:
 Como mesero, quiero cancelar un pedido que aún no ha sido entregado, para corregir errores o atender la salida de un cliente.
 
 Criterios de aceptación:
-- Dado que un pedido está en estado "Pendiente" o "En preparación", cuando lo cancelo, entonces su estado cambia a "Cancelado" y se registra el motivo.
+- Dado que un pedido está en estado "Pendiente", "En preparación" o "Listo", cuando lo cancelo, entonces su estado cambia a "Cancelado" y se registra el motivo.
 - Dado que un pedido ya está "Entregado", cuando intento cancelarlo, entonces el sistema no lo permite.
 
 ## Cocina
