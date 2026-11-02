@@ -11,6 +11,9 @@ Mesero123*
 ### Cocina
 charlie@poli.com
 Cocina123*
+claudia@poli.com
+Cocina2123*
+
 
  # ENV
 DB_URL = "mysql://avnadmin:AVNS_V-atWthcTF5fFxg3qZB@polirestaurante-db-polirestaurante.j.aivencloud.com:26252/defaultdb?ssl-mode=REQUIRED"
